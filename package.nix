@@ -6,22 +6,22 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "ixui";
-  version = "26.11.8-alpha";
+  version = "26.12.0-alpha";
 
   src = fetchFromGitHub {
     owner = "xlmnxp";
     repo = "ixui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3B19Y8yYXHd6DPBnO2jV4XA7r1pM3R1q8rBo4d1lZpw=";
+    hash = "sha256-z6MwvG1v+H1CkI6dN86D2ejMDCTZIIvezjd+HwbLvsU=";
   };
 
-  npmDepsHash = "sha256-ImAbFtwARs8V1/kaDFjM0yM42vkt0l90b+Wr722OQjE=";
+  npmDepsHash = "sha256-AgqomQiDQJ4Qp1SfjQjRcNx39DWsNMOTuab0mi0zzcw=";
 
   postPatch = ''
     # No .git directory in the source tree, so bake the tagged commit into the
     # build info instead of letting git rev-parse fail at build time.
     substituteInPlace vite.config.ts \
-      --replace-fail "git rev-parse --short HEAD" "echo 7b16a48"
+      --replace-fail "git rev-parse --short HEAD" "echo fac257a"
   '';
 
   installPhase = ''
